@@ -586,7 +586,39 @@ function clearSessionTimer() {
     clearInterval(sessionTimer);
     sessionTimer = null;
   }
+  releaseWakeLock();
 }
+
+// Empêche la mise en veille de l'écran pendant la séance (Screen Wake Lock API).
+let wakeLock = null;
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      // Le verrou est perdu si l'app passe en arrière-plan ; on le note.
+      wakeLock.addEventListener("release", () => {
+        wakeLock = null;
+      });
+    }
+  } catch {
+    // Refusé (batterie faible, onglet caché…) : on ignore silencieusement.
+    wakeLock = null;
+  }
+}
+function releaseWakeLock() {
+  try {
+    if (wakeLock) {
+      wakeLock.release();
+      wakeLock = null;
+    }
+  } catch {
+    wakeLock = null;
+  }
+}
+// Quand on revient sur l'app, on réactive le verrou si une séance est en cours.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && sessionTimer) requestWakeLock();
+});
 
 // Bips légers via Web Audio (créés lors d'un geste utilisateur).
 let audioCtx = null;
@@ -629,6 +661,7 @@ const PHASE_EMOJI = { warmup: "🔥", rest: "💤", cooldown: "🧘", work: "�
 
 function startSession(day) {
   ensureAudio();
+  requestWakeLock();
   const phases = buildSequence(day);
   let i = 0;
   let remaining = phases[0].dur;

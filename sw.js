@@ -1,7 +1,7 @@
 // Service worker — met l'application en cache pour un fonctionnement hors-ligne.
 // Stratégie : « cache d'abord » sur les fichiers de l'app, avec mise à jour en arrière-plan.
 
-const CACHE = "kalisthenie-v1";
+const CACHE = "kalisthenie-v2";
 const ASSETS = [
   "./",
   "./index.html",
