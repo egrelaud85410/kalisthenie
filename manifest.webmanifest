@@ -1,0 +1,20 @@
+{
+  "name": "Kalisthénie — Entraîneur de callisthénie",
+  "short_name": "Kalisthénie",
+  "description": "Bibliothèque d'exercices, programme 8 semaines et suivi de progrès au poids du corps. Fonctionne hors-ligne.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11161d",
+  "theme_color": "#11161d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

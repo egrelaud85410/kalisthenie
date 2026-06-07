@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalisthénie — Entraîneur de callisthénie</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#11161d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kalisthénie" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <h1>Kalisthénie</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="library">Exercices</button>
+      <button class="tab" data-view="program">Programme</button>
+      <button class="tab" data-view="routines">Routines</button>
+      <button class="tab" data-view="progress">Progrès</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Views are rendered here by app.js -->
+  </main>
+
+  <!-- Modal host for the workout / exercise detail overlays -->
+  <div id="modal-root" class="modal-root hidden">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="1" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="illustrations.js"></script>
+  <script src="program.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Enregistrement du service worker pour le mode hors-ligne / installable. -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (err) {
+          console.warn("Service worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

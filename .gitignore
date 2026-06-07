@@ -1,0 +1,7 @@
+# Configuration locale de prévisualisation (inutile en ligne)
+.claude/
+
+# Divers
+.DS_Store
+Thumbs.db
+node_modules/
